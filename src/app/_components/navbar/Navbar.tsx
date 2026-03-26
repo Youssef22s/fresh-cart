@@ -1,83 +1,127 @@
-import React from "react";
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import HeroImg from "@/assets/images/hero.svg";
+
+import TopBar from "./TopBar";
+import DesktopNav from "./DesktopNav";
+import MobileMenu from "./MobileMenu";
+
+import { FiMenu, FiUser } from "react-icons/fi";
+import { IoSearch } from "react-icons/io5";
+import { MdHeadsetMic } from "react-icons/md";
+import { FaCartShopping, FaRegHeart } from "react-icons/fa6";
+import { useSession } from "next-auth/react";
+import { FaRegIdCard } from "react-icons/fa";
 
 export default function Navbar() {
+  const session = useSession();
+  const isUserAuth = session.status === "authenticated";
+
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
-    <header className="w-full border-b border-gray-200">
-      {/* Top Bar */}
-      <div className="bg-gray-100 text-sm text-gray-600">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-2">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2">
-              🚚 Free Shipping on Orders 500 EGP
-            </span>
+    <>
+      <TopBar />
 
-            <span className="flex items-center gap-2">
-              🎁 New Arrivals Daily
-            </span>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <span>📞 +1 (800) 123-4567</span>
-            <span>✉️ support@freshcart.com</span>
-
-            <div className="flex items-center gap-4 border-l pl-6">
-              <button className="hover:text-black">Sign In</button>
-              <button className="hover:text-black">Sign Up</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navbar */}
-      <div className="bg-white">
+      <header className="w-full border-b sticky top-0 z-40 bg-white">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
           {/* Logo */}
-          <div className="flex items-center gap-2 text-2xl font-bold text-gray-800">
-            <span className="text-green-600 text-3xl">🛒</span>
-            FreshCart
+          <div className="flex items-center gap-2 text-2xl font-bold">
+            <Link href="/">
+              <Image
+                src={HeroImg}
+                alt="FreshCart Logo"
+                width={160}
+                height={31}
+                priority
+              />
+            </Link>
           </div>
 
-          {/* Search */}
-          <div className="hidden lg:flex items-center flex-1 max-w-xl mx-10">
+          {/* Global Search */}
+          <div className="hidden lg:flex w-[320px] relative">
             <input
               type="text"
               placeholder="Search for products, brands and more..."
-              className="w-full border border-gray-300 rounded-l-full px-5 py-2 focus:outline-none"
+              className="w-full pr-12 py-3 px-5 rounded-full bg-gray-50 border border-transparent focus:border-green-600 focus:bg-white placeholder-gray-400 outline-none transition-all"
             />
-
-            <button className="bg-green-600 text-white px-5 py-2 rounded-r-full hover:bg-green-700">
-              🔍
+            <button
+              type="button"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-green-600 hover:bg-green-700 h-9 w-9 transition-colors"
+            >
+              <IoSearch className="text-white" size={18} />
             </button>
           </div>
 
-          {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-gray-700 font-medium">
-            <a className="hover:text-green-600 cursor-pointer">Home</a>
-            <a className="hover:text-green-600 cursor-pointer">Shop</a>
-            <a className="hover:text-green-600 cursor-pointer">Categories ▾</a>
-            <a className="hover:text-green-600 cursor-pointer">Brands</a>
-          </nav>
+          <DesktopNav />
 
-          {/* Right Side */}
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-2 text-sm text-gray-600">
-              🎧
-              <div className="flex flex-col leading-tight">
-                <span className="text-xs">Support</span>
-                <span className="font-semibold text-gray-800">24/7 Help</span>
+          {/* Right Section */}
+          <div className="flex items-center gap-5">
+            <div className="hidden lg:flex items-center gap-2">
+              <div className="flex items-center justify-center text-green-600 rounded-full bg-emerald-50 h-9 w-9">
+                <MdHeadsetMic size={18} />
+              </div>
+              <div className="text-xs leading-tight pe-3 border-e">
+                <p className="text-gray-400">Support</p>
+                <p className="font-semibold">24/7 Help</p>
               </div>
             </div>
 
-            <button className="text-xl">♡</button>
+            <div className="flex justify-center gap-8">
+              <button className="focus:outline-none hover:text-green-600 transition-colors">
+                <FaRegHeart
+                  size={20}
+                  className="cursor-pointer text-gray-500 hover:text-green-600 transition-colors"
+                />
+              </button>
+              <button className="focus:outline-none hover:text-green-600 transition-colors">
+                <FaCartShopping
+                  size={20}
+                  className="cursor-pointer text-gray-500 hover:text-green-600 transition-colors"
+                />
+              </button>
+            </div>
 
-            <button className="text-xl">🛒</button>
+            <Link
+              href={isUserAuth ? "/profile" : "/signin"}
+              className="hidden lg:block gap-1 hover:text-black transition-colors"
+            >
+              {isUserAuth ? (
+                <FaRegIdCard
+                  size={20}
+                  className="cursor-pointer ms-4 text-gray-500 hover:text-green-600 transition-colors"
+                />
+              ) : (
+                <>
+                  <button className="font-semibold flex text-white bg-green-600 hover:bg-green-700 rounded-full px-6 py-3 items-center gap-2 transition-colors">
+                    <FiUser />
+                    Sign In
+                  </button>
+                </>
+              )}
+            </Link>
 
-            <button className="bg-green-600 text-white px-5 py-2 rounded-full hover:bg-green-700">
-              Sign In
-            </button>
+            {/* Mobile Menu Trigger */}
+            <div className="lg:hidden">
+              <button
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="flex items-center justify-center rounded-full bg-green-600 hover:bg-green-700 h-10 w-10 transition-colors"
+                aria-label="Open Menu"
+              >
+                <FiMenu size={20} color="white" className="font-bold" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <MobileMenu
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+    </>
   );
 }

@@ -1,0 +1,41 @@
+export interface categoryType {
+  _id: string;
+  name: string;
+  slug: string;
+  image: string;
+}
+export interface brandType {
+  _id: string;
+  name: string;
+  slug: string;
+  image: string;
+}
+
+export interface subcategoryType {
+  _id: string;
+  name: string;
+  slug: string;
+  category: string;
+}
+
+export interface productType {
+  sold: number;
+  images: string[];
+  subcategory: subcategoryType[];
+  ratingsQuantity: number;
+  _id: string;
+  title: string;
+  slug: string;
+  description: string;
+  quantity: number;
+  price: number;
+  priceAfterDiscount?: number;
+  availableColors: string[];
+  imageCover: string;
+  category: categoryType;
+  brand: brandType;
+  ratingsAverage: number;
+  createdAt: string;
+  updatedAt: string;
+  id: string;
+}
