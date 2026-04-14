@@ -39,3 +39,16 @@ export interface productType {
   updatedAt: string;
   id: string;
 }
+export interface CartResponse {
+  _id: string;
+  cartOwner: string;
+  products: ItemType[];
+  totalCartPrice: number;
+}
+
+export interface ItemType {
+  count: number;
+  _id: string;
+  product: productType;
+  price: number;
+}

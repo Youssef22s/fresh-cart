@@ -1,4 +1,8 @@
-import { getRelatedProducts, getSpecificProduct } from "@/api/services/routes.services";
+import {
+  getRelatedProducts,
+  getSpecificProduct,
+} from "@/api/services/routes.services";
+import AddToCartBtn from "@/app/_components/productCard/AddToCartBtn";
 import ProductCard from "@/app/_components/productCard/ProductCard";
 import {
   Home,
@@ -27,8 +31,9 @@ export default async function specificProductDetails({
 }) {
   const id = (await params)._id;
   const specificProduct = await getSpecificProduct(id);
-  const relatedProducts = await getRelatedProducts(specificProduct?.category._id ?? "");
-  console.log("specificProduct:", specificProduct);
+  const relatedProducts = await getRelatedProducts(
+    specificProduct?.category._id ?? ""
+  );
 
   return (
     <div className="w-full font-sans pb-20">
@@ -190,10 +195,7 @@ export default async function specificProductDetails({
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3 mb-4">
-            <button className="flex-1 h-12 flex items-center justify-center gap-2 bg-[#16a34a] text-white rounded-lg font-semibold hover:bg-[#15803d] transition-colors">
-              <ShoppingCart size={18} />
-              Add to Cart
-            </button>
+            <AddToCartBtn ItemId={specificProduct?._id} pageName={"specificProductDetails"} />
             <button className="flex-1 h-12 flex items-center justify-center gap-2 bg-[#0f172a] text-white rounded-lg font-semibold hover:bg-slate-800 transition-colors">
               <Zap size={18} />
               Buy Now
@@ -306,7 +308,9 @@ export default async function specificProductDetails({
                 </div>
                 <div className="flex justify-between ">
                   <span className="text-gray-500">Brand</span>
-                  <span className="font-semibold text-[#1e293b]">{specificProduct?.brand.name}</span>
+                  <span className="font-semibold text-[#1e293b]">
+                    {specificProduct?.brand.name}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-500">Items Sold</span>
@@ -364,11 +368,9 @@ export default async function specificProductDetails({
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-
           {relatedProducts?.map((product) => (
-              <ProductCard product={product} key={product._id} />
+            <ProductCard product={product} key={product._id} />
           ))}
-
         </div>
       </div>
     </div>

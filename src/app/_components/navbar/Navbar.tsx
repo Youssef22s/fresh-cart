@@ -15,12 +15,15 @@ import { MdHeadsetMic } from "react-icons/md";
 import { FaCartShopping, FaRegHeart } from "react-icons/fa6";
 import { useSession } from "next-auth/react";
 import { FaRegIdCard } from "react-icons/fa";
+import { useCart } from "@/app/_context/cartContext";
 
 export default function Navbar() {
   const session = useSession();
   const isUserAuth = session.status === "authenticated";
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const { NumberOfCartItems } = useCart();
 
   return (
     <>
@@ -77,12 +80,18 @@ export default function Navbar() {
                   className="cursor-pointer text-gray-500 hover:text-green-600 transition-colors"
                 />
               </button>
-              <button className="focus:outline-none hover:text-green-600 transition-colors">
+              <Link href={"/cart"} className="relative flex items-center justify-center h-10 w-10 rounded-full hover:bg-slate-100 transition group">
                 <FaCartShopping
                   size={20}
-                  className="cursor-pointer text-gray-500 hover:text-green-600 transition-colors"
+                  className="text-slate-600 group-hover:text-[#1C8E47] transition-colors"
                 />
-              </button>
+
+                {isUserAuth && NumberOfCartItems > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-4.5 h-4.5 px-1 flex items-center justify-center text-[10px] font-bold text-white bg-[#1C8E47] rounded-full shadow">
+                    {NumberOfCartItems}
+                  </span>
+                )}
+              </Link>
             </div>
 
             <Link

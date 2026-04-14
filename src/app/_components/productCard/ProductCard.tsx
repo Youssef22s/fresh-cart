@@ -1,6 +1,7 @@
 import { Heart, RefreshCcw, Eye, Star, Plus } from "lucide-react";
 import { ProductCardProps } from "./productCard.types";
 import Link from "next/link";
+import AddToCartBtn from "./AddToCartBtn";
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
@@ -73,9 +74,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             )}
           </span>
 
-          <button className="flex items-center justify-center w-8 h-8 rounded-full bg-[#16a34a] text-white hover:bg-[#15803d] transition-colors">
-            <Plus size={18} strokeWidth={2.5} />
-          </button>
+          <AddToCartBtn ItemId={product._id} pageName={"Home"} />
         </div>
       </div>
     </div>

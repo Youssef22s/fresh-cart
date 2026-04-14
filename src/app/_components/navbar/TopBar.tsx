@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FiMail, FiUser } from "react-icons/fi";
 import { FaPhoneAlt, FaGift, FaTruck } from "react-icons/fa";
 import { FaUserPlus } from "react-icons/fa6";
-import { getServerSession } from "next-auth";
 import { useSession } from "next-auth/react";
 import SignOutButton from "./SignOutButton";
 

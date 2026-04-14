@@ -52,6 +52,7 @@ export function SignInForm() {
       });
       setTimeout(() => {
         router.replace("/");
+        router.refresh();   
       });
     } else {      
       toast.error(`Sign-in failed. Please try again: ${res?.error}`, {
