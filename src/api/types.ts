@@ -52,3 +52,12 @@ export interface ItemType {
   product: productType;
   price: number;
 }
+
+export interface Brand {
+  _id: string;
+  name: string;
+  slug: string;
+  image: string;
+  createdAt: string;
+  updatedAt: string;
+}

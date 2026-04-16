@@ -1,5 +1,5 @@
 import { decodeAuthUserToken } from "@/app/utils";
-import { CartResponse, categoryType, productType } from "../types";
+import { Brand, CartResponse, categoryType, productType } from "../types";
 
 export async function getAllProducts(): Promise<productType[] | undefined> {
   try {
@@ -76,5 +76,47 @@ export async function getUserCart(): Promise<CartResponse | Error | undefined> {
     }
   } else {
     return undefined;
+  }
+}
+
+export async function getBrands(): Promise<Brand[] | undefined> {
+  try {
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/brands`
+    );
+
+    if (!res.ok) return undefined;
+
+    const finalRes = await res.json();
+
+    return finalRes?.data ?? [];
+  } catch {
+    return undefined;
+  }
+}
+
+export async function getBrandDetails(brandId: string) {
+  try {
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/brands/${brandId}`
+    );
+    if (!res.ok) return null;
+    const finalRes = await res.json();
+    return finalRes?.data || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getBrandProducts(brandId: string) {
+  try {
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/products?brand=${brandId}`
+    );
+    if (!res.ok) return [];
+    const finalRes = await res.json();
+    return finalRes?.data || []; 
+  } catch {
+    return [];
   }
 }
