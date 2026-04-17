@@ -26,7 +26,7 @@ export default function AddToCartBtn({ ItemId, pageName }: ATCProps) {
           position: "bottom-right",
         });
       } else {
-        toast.error("Item added successfully", {
+        toast.success("Item added successfully", {
           position: "bottom-right",
         });
         updateNumberOfCartItems(NumberOfCartItems + 1)

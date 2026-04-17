@@ -54,7 +54,7 @@ export default function DesktopNav() {
           {["All Categories", "Electronics", "Women's Fashion", "Men's Fashion", "Beauty & Health"].map((category) => (
             <Link
               key={category}
-              href="/"
+              href="/categories"
               className="block px-3 py-2 text-md rounded-md cursor-pointer transition-colors hover:bg-emerald-50 hover:text-emerald-600"
               onClick={closeDropdown}
             >
@@ -64,7 +64,7 @@ export default function DesktopNav() {
         </div>
       </div>
 
-      <Link href="/" className="hover:text-green-600 cursor-pointer transition-colors">
+      <Link href="/brands" className="hover:text-green-600 cursor-pointer transition-colors">
         Brands
       </Link>
     </nav>

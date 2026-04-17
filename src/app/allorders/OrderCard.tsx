@@ -28,6 +28,8 @@ interface OrderCardProps {
 export const OrderCard = ({ order }: OrderCardProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
+  console.log(order);
+  
   const itemsCount =
     order.cartItems?.reduce((acc, item) => acc + item.count, 0) || 0;
 
@@ -38,6 +40,7 @@ export const OrderCard = ({ order }: OrderCardProps) => {
   });
 
   const orderStatus = order.isDelivered ? "Delivered" : "Processing";
+  const paymentStatus = order.isPaid ? "Paid" : "Not Paid";
 
   const subtotal = order.totalOrderPrice - order.shippingPrice - order.taxPrice;
 
@@ -79,6 +82,16 @@ export const OrderCard = ({ order }: OrderCardProps) => {
                   }`}
                 >
                   <Clock className="w-3 h-3 mr-1.5" /> {orderStatus}
+                </Badge>
+                <Badge
+                  variant="secondary"
+                  className={`border-none font-medium ms-2 mb-3 ${
+                    order.isPaid
+                      ? "bg-green-100 text-green-600 hover:bg-green-100"
+                      : "bg-red-100 text-red-600 hover:bg-red-100"
+                  }`}
+                >
+                  <Clock className="w-3 h-3 mr-1.5" /> {paymentStatus}
                 </Badge>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-gray-400 font-medium">#</span>

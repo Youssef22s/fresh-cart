@@ -38,7 +38,7 @@ export default function TopBar() {
 
           <div className="border-l pl-5 flex items-center gap-5">
             <Link
-              href={isUserAuth ? "/profile" : "/signin"}
+              href={isUserAuth ? "/" : "/signin"}
               className="flex items-center gap-1 hover:text-black transition-colors"
             >
               <FiUser size={14} />

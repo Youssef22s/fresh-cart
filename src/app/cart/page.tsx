@@ -15,7 +15,8 @@ import Link from "next/link";
 
 export default async function ShoppingCartPage() {
   const userCart = await getUserCart();
-  (userCart as CartResponse).totalCartPrice;
+  // (userCart as CartResponse).totalCartPrice;
+  // console.log(userCart);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] p-4 md:p-8 font-sans text-slate-800">
@@ -62,7 +63,6 @@ export default async function ShoppingCartPage() {
 
           <div className="lg:col-span-4">
             <Card className="border-slate-200 shadow-sm rounded-2xl overflow-hidden sticky p-0 top-8">
-              {/* Green Header */}
               <div className="bg-[#1C8E47] p-4 text-white">
                 <div className="flex items-center gap-2">
                   <Lock
@@ -79,7 +79,6 @@ export default async function ShoppingCartPage() {
               </div>
 
               <CardContent className="p-5">
-
                 <div className="flex justify-between items-end mb-6 border p-6 rounded-lg">
                   <span className="text-base font-bold text-slate-900">
                     Total

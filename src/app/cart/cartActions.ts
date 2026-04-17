@@ -17,7 +17,7 @@ export async function addProductToCart(id: string | undefined) {
         body: JSON.stringify(bodyOBJ),
       });
       const finalRes = await res.json();
-      console.log(finalRes.numOfCartItems);
+      revalidateTag("getUserCart", "default");
       return finalRes.numOfCartItems;
     } catch (error) {
       console.log("Cart Error", error);
@@ -155,7 +155,51 @@ export async function createCashOrder(
         return null;
       }
     } catch (error) {
-      console.error("Clear cart error:", error);
+      console.error("Creating cash order error:", error);
+      throw error;
+    }
+  } else {
+    return new Error("Session Ended Please SignIn Again");
+  }
+}
+
+export async function createOnlineOrder(
+  cartId: string,
+  orderBodyObj: {
+    shippingAddress: {
+      details: string;
+      phone: string;
+      city: string;
+    };
+  }
+) {
+  const userToken = await decodeAuthUserToken();
+
+  if (userToken) {
+    try {
+      const response = await fetch(
+        `https://ecommerce.routemisr.com/api/v1/orders/checkout-session/${cartId}?url=http://localhost:3000`,
+        {
+          method: "POST",
+          headers: {
+            token: userToken,
+          },
+          body: JSON.stringify(orderBodyObj),
+        }
+      );
+
+      // console.log("createOnlineOrder res", response);
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // console.log("createOnlineOrder data", data);
+        return data;
+      } else {
+        return null;
+      }
+    } catch (error) {
+      console.error("Creating online order error", error);
       throw error;
     }
   } else {
@@ -179,9 +223,8 @@ export async function getUserOrders() {
       const data = await response.json();
 
       if (response.ok) {
-        console.log("orders data", data);
-        
-        return data
+        // console.log("orders data", data);
+        return data;
       } else {
         return [];
       }

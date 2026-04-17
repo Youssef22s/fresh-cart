@@ -1,5 +1,5 @@
 import { decodeAuthUserToken } from "@/app/utils";
-import { Brand, CartResponse, categoryType, productType } from "../types";
+import { productType, categoryType, CartResponse, Brand, subcategoryType } from "../types";
 
 export async function getAllProducts(): Promise<productType[] | undefined> {
   try {
@@ -65,8 +65,8 @@ export async function getUserCart(): Promise<CartResponse | Error | undefined> {
       const res = await fetch(`https://ecommerce.routemisr.com/api/v2/cart`, {
         headers: { token: userToken },
         next: {
-          tags: ['getUserCart']
-        }
+          tags: ["getUserCart"],
+        },
       });
       const finalRes = await res.json();
       // console.log("Final response from user cart fetch", finalRes?.data);
@@ -81,9 +81,7 @@ export async function getUserCart(): Promise<CartResponse | Error | undefined> {
 
 export async function getBrands(): Promise<Brand[] | undefined> {
   try {
-    const res = await fetch(
-      `https://ecommerce.routemisr.com/api/v1/brands`
-    );
+    const res = await fetch(`https://ecommerce.routemisr.com/api/v1/brands`);
 
     if (!res.ok) return undefined;
 
@@ -115,8 +113,59 @@ export async function getBrandProducts(brandId: string) {
     );
     if (!res.ok) return [];
     const finalRes = await res.json();
-    return finalRes?.data || []; 
+    return finalRes?.data || [];
   } catch {
     return [];
+  }
+}
+
+export async function getCategories(): Promise<categoryType[] | undefined> {
+  try {
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/categories`
+    );
+
+    if (!res.ok) return undefined;
+
+    const finalRes = await res.json();
+    return finalRes?.data ?? [];
+  } catch {
+    return undefined;
+  }
+}
+
+export async function getSpecificCategory(
+  categoryID: string
+): Promise<categoryType | undefined> {
+  try {
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/categories/${categoryID}`
+    );
+
+    if (!res.ok) return undefined;
+
+    const finalRes = await res.json();
+
+    return finalRes.data;
+  } catch {
+    return undefined;
+  }
+}
+
+export async function getSubForSpecificCategory(
+  categoryID: string
+): Promise<subcategoryType[] | undefined> {
+  try {
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/categories/${categoryID}/subcategories`
+    );
+
+    if (!res.ok) return undefined;
+
+    const finalRes = await res.json();
+
+    return finalRes.data;
+  } catch {
+    return undefined;
   }
 }

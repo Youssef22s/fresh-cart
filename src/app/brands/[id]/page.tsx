@@ -4,6 +4,7 @@ import {
   getBrandDetails,
   getBrandProducts,
 } from "@/api/services/routes.services";
+import Link from "next/link";
 
 interface BrandPageProps {
   params: Promise<{
@@ -21,19 +22,15 @@ export default async function BrandPage({ params }: BrandPageProps) {
 
   return (
     <section className="w-full min-h-screen bg-white">
-      {/* --- Green Gradient Header --- */}
       <div className="w-full bg-linear-to-r from-emerald-500 via-green-500 to-green-400 pt-10 pb-16 px-8 md:px-16 lg:px-24">
         <div className="max-w-7xl mx-auto">
-          {/* Breadcrumbs */}
           <div className="text-xs text-white/80 font-medium mb-6">
-            <span>Home</span> <span className="mx-1">/</span>{" "}
-            <span>Brands</span> <span className="mx-1">/</span>{" "}
+            <Link href={"/"}>Home</Link> <span className="mx-1">/</span>{" "}
+            <Link href={"/brands"}>Brands</Link> <span className="mx-1">/</span>{" "}
             <span className="text-white">{brand?.name || "Brand"}</span>
           </div>
 
-          {/* Title and Logo Area */}
           <div className="flex items-center gap-5">
-            {/* Logo Box */}
             <div className="flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl shadow-sm p-3">
               <div className="w-full h-full bg-white rounded flex items-center justify-center overflow-hidden">
                 {brand?.image ? (
@@ -85,11 +82,11 @@ export default async function BrandPage({ params }: BrandPageProps) {
         <div className="text-sm text-gray-500 mb-6">
           Showing {products?.length || 0} products
         </div>
-        
+
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {products && products.length > 0 ? (
             products.map((product: any) => (
-              <ProductCard key={product._id || product.id} product={product} />
+              <ProductCard key={product._id} product={product} />
             ))
           ) : (
             <p className="text-gray-500 col-span-full">

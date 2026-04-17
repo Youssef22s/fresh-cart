@@ -1,7 +1,8 @@
 import React from "react";
 import { Tags } from "lucide-react";
-import { BrandCard } from "./BrandCard"; // Adjust path if necessary
+import { BrandCard } from "./BrandCard";
 import { getBrands } from "@/api/services/routes.services";
+import Link from "next/link";
 
 export default async function Brands() {
   const BRANDS = await getBrands();
@@ -11,7 +12,7 @@ export default async function Brands() {
       <div className="w-full bg-linear-to-r from-violet-500 via-purple-500 to-purple-400 pt-10 pb-20 px-8 md:px-16 lg:px-24">
         <div className="max-w-7xl mx-auto">
           <div className="text-xs text-white/70 font-medium mb-6">
-            <span>Home</span> <span className="mx-1">/</span>{" "}
+            <Link href={"/"}>Home</Link> <span className="mx-1">/</span>{" "}
             <span className="text-white">Brands</span>
           </div>
 
